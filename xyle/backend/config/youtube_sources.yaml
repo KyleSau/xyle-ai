@@ -1,0 +1,28 @@
+channels:
+  - channel_name: PBS NewsHour
+    channel_id: UC6ZQ-SPTvKuh6Zero2C2Jng
+    category: world_news
+    enabled: true
+    priority: 1
+    max_videos_per_run: 5
+
+  - channel_name: Wall Street Journal
+    channel_id: UCWS2b0T7-QUHkJu5Tr0U0YQ
+    category: economy
+    enabled: true
+    priority: 2
+    max_videos_per_run: 5
+
+  - channel_name: Marques Brownlee
+    channel_id: UCBJycsmduvYEL83R_U4JriQ
+    category: technology
+    enabled: true
+    priority: 3
+    max_videos_per_run: 3
+
+  - channel_name: Two Minute Papers
+    channel_id: UCbfYPytNqlgWuypUjY5D0kQ
+    category: ai
+    enabled: true
+    priority: 3
+    max_videos_per_run: 3

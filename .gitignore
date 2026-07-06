@@ -1,0 +1,53 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Secrets — never commit
+.env
+.env.local
+.env.*.local
+xyle/.env
+xyle/frontend/.env.local
+
+# Exile AI training outputs
+data/processed/
+data/training/
+data/models/
+*.gguf
+*.onnx
+voices-*.bin
+
+# Xyle runtime data (DB, uploads, vectors, artifacts, traces)
+xyle/data/*
+xyle/backend/data/*
+!xyle/data/.gitkeep
+!xyle/backend/data/.gitkeep
+
+# SQLite
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Eval outputs (may contain model responses)
+eval-runs/
+
+# Frontend build / deps
+node_modules/
+.next/
+.next-verify/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+*.log
+
+# Optional: uncomment to exclude Cursor rules from public repo
+# .cursor/

@@ -1,0 +1,30 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+sqlalchemy>=2.0.0
+aiosqlite>=0.20.0
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+httpx>=0.27.0
+pyyaml>=6.0
+pymupdf>=1.24.0
+lancedb>=0.17.0
+pyarrow>=18.0.0
+sentence-transformers>=3.0.0
+python-multipart>=0.0.12
+pytest>=8.0.0
+pytest-asyncio>=0.24.0
+psycopg[binary]>=3.2.0
+beautifulsoup4>=4.12.0
+trafilatura>=2.0.0
+feedparser>=6.0.0
+youtube-transcript-api>=0.6.0
+
+# Optional — local voice
+# STT (voice-to-text): faster-whisper decodes audio via bundled PyAV, no system ffmpeg needed.
+faster-whisper>=1.1.0
+soundfile>=0.12.0
+# TTS (text-to-speech): Kokoro-82M voices via ONNX Runtime. Works on Python 3.13+
+# (unlike the torch-based `kokoro` package). Requires the kokoro-v1.0.onnx and
+# voices-v1.0.bin model files (cached under data/models/kokoro). The frontend
+# falls back to the browser's Web Speech API only if the backend is unavailable.
+kokoro-onnx>=0.4.0

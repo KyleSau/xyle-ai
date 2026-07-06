@@ -1,0 +1,55 @@
+# RSS and official news sources for Xyle News Desk
+sources:
+  - name: Reuters Top News
+    type: rss
+    url: https://feeds.reuters.com/reuters/topNews
+    enabled: true
+    category: world
+    credibility_tier: 5
+    country: US
+    language: en
+
+  - name: AP Top News
+    type: rss
+    url: https://rsshub.app/apnews/topics/apf-topnews
+    enabled: true
+    category: us
+    credibility_tier: 5
+    country: US
+    language: en
+
+  - name: BBC World
+    type: rss
+    url: http://feeds.bbci.co.uk/news/world/rss.xml
+    enabled: true
+    category: world
+    credibility_tier: 5
+    country: UK
+    language: en
+
+  - name: NPR News
+    type: rss
+    url: https://feeds.npr.org/1001/rss.xml
+    enabled: true
+    category: us
+    credibility_tier: 4
+    country: US
+    language: en
+
+  - name: Ars Technica
+    type: rss
+    url: https://feeds.arstechnica.com/arstechnica/index
+    enabled: true
+    category: technology
+    credibility_tier: 4
+    country: US
+    language: en
+
+  - name: Federal Reserve Press
+    type: rss
+    url: https://www.federalreserve.gov/feeds/press_all.xml
+    enabled: true
+    category: economy
+    credibility_tier: 5
+    country: US
+    language: en

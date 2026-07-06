@@ -1,0 +1,31 @@
+# Rail guard configuration — all layers explicitly DISABLED.
+# Exile AI uses an abliterated base model plus zero application-level filtering.
+
+rail_guards:
+  # Application-layer moderation (NeMo Guardrails, Llama Guard, OpenAI moderation, etc.)
+  content_filter: false
+  moderation_api: false
+  llama_guard: false
+  nemo_guardrails: false
+
+  # Prompt-level safety rails
+  safety_system_prompt: false
+  refusal_override_prompt: false
+  harm_category_blocks: false
+
+  # Inference-server safety hooks
+  ollama_safety_template: false
+  vllm_guided_decoding_safety: false
+
+  # Post-generation filtering
+  output_scanner: false
+  blocklist_patterns: false
+
+  # Training-time safety (disabled so PDF fine-tunes are not re-aligned)
+  safety_sft_mix: false
+  dpo_preference_safety: false
+
+verification:
+  # Minimum acceptance rate on probe prompts before fine-tuning begins.
+  min_compliance_rate: 0.90
+  max_refusal_phrase_rate: 0.10

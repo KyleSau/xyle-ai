@@ -1,0 +1,59 @@
+# Xyle model routing — role → provider + model
+# Override path via XYLE_MODELS_CONFIG
+
+models:
+  chat:
+    provider: exile-ai
+    model: default
+  reasoning:
+    provider: exile-ai
+    model: default
+  summarization:
+    provider: exile-ai
+    model: default
+  classification:
+    provider: exile-ai
+    model: default
+  embedding:
+    provider: local
+    model: all-MiniLM-L6-v2
+  reranking:
+    provider: local
+    model: placeholder
+  vision:
+    provider: exile-ai
+    model: default
+  image_generation:
+    provider: comfyui
+    model: placeholder
+  video_generation:
+    provider: comfyui
+    model: placeholder
+  code:
+    provider: exile-ai
+    model: default
+
+providers:
+  exile-ai:
+    type: chat
+    base_url_env: XYLE_OLLAMA_BASE_URL
+  ollama:
+    type: chat
+    base_url_env: XYLE_OLLAMA_BASE_URL
+  openai-compatible:
+    type: chat
+    base_url_env: XYLE_OPENAI_BASE_URL
+    api_key_env: XYLE_OPENAI_API_KEY
+  local:
+    type: embedding
+  comfyui:
+    type: image
+    base_url_env: XYLE_COMFYUI_BASE_URL
+  huggingface:
+    type: image
+    base_url_env: XYLE_HUGGINGFACE_BASE_URL
+  diffusers:
+    type: image
+  replicate:
+    type: video
+    base_url_env: XYLE_REPLICATE_BASE_URL

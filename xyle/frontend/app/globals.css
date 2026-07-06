@@ -1,0 +1,119 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --sidebar: #171717;
+  --main: #212121;
+  --elevated: #2f2f2f;
+  --border: #424242;
+  --muted: #9b9b9b;
+  --text: #ececec;
+}
+
+body {
+  font-family: Inter, system-ui, sans-serif;
+  background: var(--main);
+  color: var(--text);
+}
+
+code,
+pre {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.sidebar-item {
+  @apply flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-zinc-200 transition-colors hover:bg-zinc-800/80;
+}
+
+.prose-xyle {
+  @apply text-[15px] leading-7 text-zinc-100;
+}
+
+.prose-xyle p {
+  @apply my-3;
+}
+
+.prose-xyle ul,
+.prose-xyle ol {
+  @apply my-3 ml-6;
+}
+
+.prose-xyle ul {
+  @apply list-disc;
+}
+
+.prose-xyle ol {
+  @apply list-decimal;
+}
+
+.prose-xyle li {
+  @apply my-1;
+}
+
+.prose-xyle blockquote {
+  @apply my-3 border-l-4 border-zinc-600 pl-4 italic text-zinc-400;
+}
+
+.prose-xyle table {
+  @apply my-4 w-full border-collapse overflow-hidden rounded-lg border border-zinc-700 text-sm;
+}
+
+.prose-xyle th,
+.prose-xyle td {
+  @apply border border-zinc-800 px-3 py-2 text-left;
+}
+
+.prose-xyle th {
+  @apply bg-zinc-900 font-medium text-zinc-200;
+}
+
+.prose-xyle hr {
+  @apply my-6 border-zinc-700;
+}
+
+.prose-xyle h1,
+.prose-xyle h2,
+.prose-xyle h3 {
+  @apply mb-3 mt-6 font-semibold text-zinc-50;
+}
+
+.prose-xyle h1 {
+  @apply text-2xl;
+}
+
+.prose-xyle h2 {
+  @apply text-xl;
+}
+
+.prose-xyle h3 {
+  @apply text-lg;
+}
+
+.composer-shell {
+  @apply flex flex-col gap-1.5 rounded-[26px] border border-zinc-600/50 bg-[#2f2f2f] px-3 py-2.5 shadow-lg;
+}
+
+.composer-input {
+  @apply max-h-[200px] min-h-[24px] w-full resize-none border-0 bg-transparent px-1 py-1 text-[15px] text-zinc-100 outline-none placeholder:text-zinc-500;
+}
+
+@keyframes typing-bounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.typing-dot {
+  animation: typing-bounce 1.2s infinite ease-in-out;
+}

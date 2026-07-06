@@ -1,0 +1,43 @@
+---
+description: Guardrails to prevent the common ways AI-generated code fails to build.
+alwaysApply: true
+---
+
+# Avoid common AI code breakage
+
+These are the failure modes that most often make generated code not compile or
+build. Follow them on every code change.
+
+## Imports & symbols
+
+- Do not import from files, modules, or packages that do not exist. Verify the
+  path first (open the file or search for it).
+- Do not invent component, function, class, or export names. Reference only
+  symbols you have confirmed exist.
+
+## Types & public surfaces
+
+- Do not change a public type, function signature, or exported interface without
+  updating every usage across the codebase.
+- Do not use `any` to silence TypeScript errors unless you justify it in a
+  comment. Prefer fixing the underlying type.
+- Do not suppress lint or type errors (`// @ts-ignore`, `// eslint-disable`,
+  `# type: ignore`, `# noqa`) just to make a check pass. Fix the cause.
+
+## Dependencies & generated files
+
+- Do not add a dependency without installing it and updating the package manifest
+  (`package.json` + lockfile, `requirements.txt` / `pyproject.toml`).
+- Do not edit generated files (e.g. `.next/`, build output, lockfiles by hand)
+  unless that is specifically the task.
+
+## Scope & consistency
+
+- Do not make a massive rewrite for a small fix. Keep changes minimal and local.
+- Follow existing project patterns, file layout, and naming conventions rather
+  than introducing new ones.
+
+## Always finish by verifying
+
+After changes, run `npm run verify` (see `build-before-done`) and fix anything it
+reports before claiming completion.

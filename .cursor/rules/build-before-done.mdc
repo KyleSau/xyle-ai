@@ -1,0 +1,48 @@
+---
+description: Require running project verification before claiming a coding task is complete.
+alwaysApply: true
+---
+
+# Build before done
+
+Before saying a coding task is complete, you must run the relevant verification
+command and confirm it passes.
+
+## How to verify
+
+Prefer these, in order:
+
+1. `npm run verify` (from the repo root)
+2. `node scripts/verify.mjs` (or `scripts/verify.ps1` on Windows, `scripts/verify.sh` on POSIX)
+3. The project's own commands if the runner is unavailable:
+   - Frontend (`xyle/frontend`): `npm run typecheck`, `npm run lint`, `npm run build`
+   - Backend (`xyle/backend`): `python -m pytest` (use `.venv`), plus `ruff`/`mypy` if installed
+
+Useful variants:
+
+- `npm run verify:quick` — skips the slow frontend production build (fast inner loop)
+- `npm run verify:frontend` / `npm run verify:backend` — scope to one project
+
+## Rules
+
+- If verification fails, fix the actual cause and re-run until it passes. Do not
+  stop at "it should work".
+- Make the smallest safe change that fixes the failure. Do not rewrite unrelated
+  code to make a check pass.
+- If you genuinely cannot run verification (no shell, missing toolchain, etc.),
+  say so explicitly and give the exact command(s) the user should run.
+
+## Definition of Done
+
+Every coding task's final message must end with a **Verification** section that
+honestly reports what ran:
+
+```
+Verification:
+- npm run typecheck: passed
+- npm run build: passed
+- pytest: passed
+- mypy: skipped (not installed)
+```
+
+Never claim a check passed that you did not actually run.

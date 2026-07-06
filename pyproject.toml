@@ -1,0 +1,50 @@
+[project]
+name = "exile-ai"
+version = "0.1.0"
+description = "Uncensored local LLM stack for PDF book fine-tuning on consumer hardware"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pyyaml>=6.0",
+    "pypdf>=5.0",
+    "pymupdf>=1.24",
+    "transformers>=4.51.0",
+    "accelerate>=1.0.0",
+    "sentencepiece>=0.2.0",
+    "protobuf>=4.25.0",
+    "huggingface_hub>=0.21.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+]
+training = [
+    "peft>=0.14.0",
+    "datasets>=3.0.0",
+    "bitsandbytes>=0.45.0; sys_platform != 'win32'",
+]
+inference-gpu = [
+    "torch>=2.4.0",
+    "bitsandbytes>=0.45.0",
+]
+
+[project.scripts]
+exile = "exile_ai.cli:chat_main"
+exileai-chat = "exile_ai.cli:chat_main"
+exileai-train = "exile_ai.training.train:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: requires downloaded model weights and GPU",
+    "slow: long-running inference tests",
+]

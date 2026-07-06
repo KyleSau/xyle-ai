@@ -1,0 +1,33 @@
+include_categories:
+  - world
+  - us
+  - economy
+  - ai
+  - technology
+  - jobs
+  - housing
+  - geopolitics
+  - war
+
+suppress_categories:
+  - celebrity
+  - gossip
+  - low_impact_culture_war
+  - social_media_drama
+
+tone: evidence_based
+
+max_top_stories: 10
+max_total_stories: 25
+include_reddit_pulse: true
+include_youtube_context: true
+include_noise_filtered_section: true
+
+confidence_labels:
+  - confirmed
+  - likely_true
+  - partially_confirmed
+  - disputed
+  - single_source_unverified
+  - misleading
+  - false

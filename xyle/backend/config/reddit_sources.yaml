@@ -1,0 +1,70 @@
+subreddits:
+  - name: worldnews
+    enabled: true
+    category: world
+    max_posts_per_run: 15
+    sort: hot
+    time_filter: day
+    min_score: 100
+    include_comments: true
+    max_comments_per_post: 25
+
+  - name: news
+    enabled: true
+    category: us
+    max_posts_per_run: 15
+    sort: hot
+    time_filter: day
+    min_score: 50
+    include_comments: true
+    max_comments_per_post: 20
+
+  - name: geopolitics
+    enabled: true
+    category: geopolitics
+    max_posts_per_run: 10
+    sort: hot
+    time_filter: day
+    min_score: 30
+    include_comments: true
+    max_comments_per_post: 15
+
+  - name: technology
+    enabled: true
+    category: technology
+    max_posts_per_run: 10
+    sort: hot
+    time_filter: day
+    min_score: 50
+    include_comments: false
+    max_comments_per_post: 0
+
+  - name: artificial
+    enabled: true
+    category: ai
+    max_posts_per_run: 10
+    sort: hot
+    time_filter: day
+    min_score: 20
+    include_comments: false
+    max_comments_per_post: 0
+
+  - name: economics
+    enabled: true
+    category: economy
+    max_posts_per_run: 10
+    sort: hot
+    time_filter: day
+    min_score: 30
+    include_comments: false
+    max_comments_per_post: 0
+
+  - name: OutOfTheLoop
+    enabled: true
+    category: watchlist
+    max_posts_per_run: 5
+    sort: hot
+    time_filter: day
+    min_score: 100
+    include_comments: true
+    max_comments_per_post: 10

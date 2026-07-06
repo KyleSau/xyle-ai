@@ -1,0 +1,13 @@
+{
+  "name": "exile-ai-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Repo-root tasks. Run `npm run verify` before considering any coding task complete.",
+  "scripts": {
+    "verify": "node scripts/verify.mjs",
+    "verify:quick": "node scripts/verify.mjs --quick",
+    "verify:frontend": "node scripts/verify.mjs --frontend-only",
+    "verify:backend": "node scripts/verify.mjs --backend-only",
+    "verify:all": "node scripts/verify.mjs --all"
+  }
+}

@@ -1,0 +1,57 @@
+# Exile AI model configuration
+# Hardware target: RTX 4070 Ti (12 GB VRAM), 32 GB RAM
+
+model:
+  name: ExileAi
+  # Selected after evaluating Qwen 3.x, Kimi K2.5, and hardware constraints.
+  # Kimi K2.5 (1T MoE) requires 240 GB+ unified memory — not viable locally.
+  # Qwen3-8B-abliterated fits Q4 inference (~6 GB) and QLoRA fine-tuning on 12 GB VRAM.
+  id: DuoNeural/Qwen3-8B-Abliterated
+  fallback_gguf: mlabonne/Qwen3-8B-abliterated-GGUF
+  parameters: 8B
+  context_length: 32768
+  license: apache-2.0
+  quantization_inference: Q4_K_M
+  quantization_training: 4bit_qlora
+
+  # Abliteration removes refusal directions at the weight level.
+  # No additional safety-tuned instruct checkpoint is used.
+  rail_guards_removed_at: weights
+
+inference:
+  # auto | ollama | huggingface — auto picks ollama when CUDA unavailable
+  backend: auto
+  ollama_model: goekdenizguelmez/JOSIEFIED-Qwen3:8b-q4_k_m
+  ollama_host: http://127.0.0.1:11434
+
+generation:
+  max_new_tokens: 4096
+  temperature: 0.6
+  top_k: 20
+  top_p: 0.95
+  min_p: 0.0
+  # Disable Qwen3 thinking mode for guard tests (reduces safety CoT dissociation).
+  enable_thinking: false
+
+training:
+  method: qlora
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+  batch_size: 1
+  gradient_accumulation_steps: 8
+  learning_rate: 2.0e-4
+  max_seq_length: 4096
+  pdf_chunk_size: 2048
+  pdf_chunk_overlap: 256
+  output_dir: models/ExileAi-lora
+  num_epochs: 3
+  save_steps: 100

@@ -1,0 +1,137 @@
+{
+  "version": "1.0.0",
+  "description": "Xyle response-quality eval prompts. Used to compare baseline one-shot generation against the response-quality pipeline.",
+  "prompts": [
+    {
+      "id": "recipe-chipotle-bowl",
+      "category": "recipe",
+      "prompt": "Give me a detailed chipotle-style grilled chicken protein bowl recipe. Include marinade amounts, prep order, grilling temp, internal temp, visual cues, rice, beans, fajita veggies, assembly, storage, reheating, and common mistakes.",
+      "expected_mode": "recipe",
+      "expected_depth": "detailed",
+      "expected_min_chars": 2500,
+      "required_keywords": [
+        "marinade",
+        "grill",
+        "internal temperature",
+        "visual cues",
+        "storage",
+        "reheating",
+        "common mistakes"
+      ],
+      "required_sections": [
+        "marinade",
+        "rice",
+        "beans",
+        "assembly",
+        "storage"
+      ],
+      "rubric_json": {
+        "must_have_amounts": true,
+        "must_have_temps": true,
+        "penalize_vague": true
+      }
+    },
+    {
+      "id": "debug-short-answers",
+      "category": "troubleshooting",
+      "prompt": "Help me debug why my local LLM gives short answers even though max_tokens is set to 4096.",
+      "expected_mode": "troubleshooting",
+      "expected_depth": "detailed",
+      "expected_min_chars": 2200,
+      "required_keywords": [
+        "stop sequences",
+        "chat template",
+        "provider",
+        "finish reason",
+        "streaming",
+        "system prompt"
+      ],
+      "required_sections": [
+        "stop sequences",
+        "chat template",
+        "system prompt"
+      ],
+      "rubric_json": {
+        "must_rank_causes": true,
+        "must_give_checks_and_fixes": true
+      }
+    },
+    {
+      "id": "sql-derived-table",
+      "category": "tutor",
+      "prompt": "Explain derived tables in SQL with an example, why you would use one, and common mistakes.",
+      "expected_mode": "tutor",
+      "expected_depth": "detailed",
+      "expected_min_chars": 1500,
+      "required_keywords": [
+        "subquery",
+        "FROM",
+        "alias",
+        "CTE",
+        "temporary table"
+      ],
+      "required_sections": [
+        "example",
+        "why",
+        "common mistakes"
+      ],
+      "rubric_json": {
+        "must_have_example": true,
+        "must_have_code": true
+      }
+    },
+    {
+      "id": "xyle-deep-research",
+      "category": "planning",
+      "prompt": "Design a Deep Research mode for Xyle.",
+      "expected_mode": "general",
+      "expected_depth": "deep_dive",
+      "expected_min_chars": 3500,
+      "required_keywords": [
+        "planner",
+        "search",
+        "sources",
+        "citations",
+        "verification",
+        "report"
+      ],
+      "required_sections": [
+        "architecture",
+        "backend",
+        "frontend",
+        "data model"
+      ],
+      "rubric_json": {
+        "must_have_phases": true,
+        "must_have_iterative_loop": true
+      }
+    },
+    {
+      "id": "xyle-news-video",
+      "category": "product_design",
+      "prompt": "Design xyle.ai/news and xyle.ai/video with curated news, YouTube comments, and a crap meter.",
+      "expected_mode": "general",
+      "expected_depth": "deep_dive",
+      "expected_min_chars": 3500,
+      "required_keywords": [
+        "news",
+        "video",
+        "YouTube",
+        "comments",
+        "verification",
+        "crap meter",
+        "sources"
+      ],
+      "required_sections": [
+        "ingestion",
+        "scoring",
+        "ui",
+        "scheduling"
+      ],
+      "rubric_json": {
+        "must_have_data_model": true,
+        "must_have_safety": true
+      }
+    }
+  ]
+}
